@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jarvis" />
+  <title>Jarvis AI Assistant</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="app.css" />
+  <link rel="icon" href="assets/icon.svg" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MONKEYS-GPT</p>
+        <h1>Jarvis AI</h1>
+        <p class="subtitle">iPhone Safari'de çalışan kişisel AI asistanın.</p>
+      </div>
+      <div class="orb" aria-hidden="true"></div>
+    </header>
+
+    <nav class="tabs" aria-label="Jarvis bölümleri">
+      <button class="tab active" data-view="chat">Chat</button>
+      <button class="tab" data-view="memory">Memory</button>
+      <button class="tab" data-view="github">GitHub</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+
+    <section id="chat" class="view active">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chatForm" class="composer">
+        <input id="promptInput" autocomplete="off" placeholder="Jarvis'e yaz..." />
+        <button type="submit">Gönder</button>
+      </form>
+    </section>
+
+    <section id="memory" class="view">
+      <h2>Memory</h2>
+      <p class="muted">Jarvis'in hatırlamasını istediğin bilgileri burada tut.</p>
+      <form id="memoryForm" class="stack">
+        <input id="memoryTitle" placeholder="Başlık" />
+        <textarea id="memoryBody" placeholder="Detay"></textarea>
+        <button type="submit">Hafızaya ekle</button>
+      </form>
+      <div id="memoryList" class="cards"></div>
+    </section>
+
+    <section id="github" class="view">
+      <h2>GitHub Sync</h2>
+      <p class="muted">Verilerini private GitHub Gist'e yedekle veya geri yükle. Token sadece bu cihazda saklanır.</p>
+      <label>GitHub token<input id="githubToken" type="password" placeholder="github_pat_... veya ghp_..." /></label>
+      <label>Gist ID<input id="gistId" placeholder="İlk yedeklemede boş bırak" /></label>
+      <div class="button-row">
+        <button id="backupBtn">GitHub'a yedekle</button>
+        <button id="restoreBtn" class="secondary">GitHub'dan çek</button>
+      </div>
+      <p id="syncStatus" class="muted"></p>
+    </section>
+
+    <section id="settings" class="view">
+      <h2>Settings</h2>
+      <label>Asistan adı<input id="assistantName" placeholder="Jarvis" /></label>
+      <label>AI Backend URL<input id="backendUrl" placeholder="https://.../api/chat" /></label>
+      <p class="warning">OpenAI API key gibi gizli anahtarları statik web uygulamasına koyma. Güvenli kullanım için backend URL kullan.</p>
+      <button id="saveSettings">Ayarları kaydet</button>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
