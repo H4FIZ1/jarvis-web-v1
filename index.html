@@ -26,6 +26,7 @@
     <nav class="tabs" aria-label="Jarvis bölümleri">
       <button class="tab active" data-view="chat">Chat</button>
       <button class="tab" data-view="memory">Memory</button>
+      <button class="tab" data-view="agent">Agent</button>
       <button class="tab" data-view="github">GitHub</button>
       <button class="tab" data-view="settings">Settings</button>
     </nav>
@@ -49,6 +50,22 @@
       <div id="memoryList" class="cards"></div>
     </section>
 
+    <section id="agent" class="view">
+      <h2>Agent Mode</h2>
+      <p class="muted">Ekran görüntüsü/fotoğraf yükle, sesli veya yazılı komut ver. Jarvis GPT-5.5 backend bağlıysa görüntüyü analiz edip güvenli aksiyon planı çıkarır.</p>
+      <div class="agent-grid">
+        <label>Ekran görüntüsü veya fotoğraf<input id="visionInput" type="file" accept="image/*" /></label>
+        <div id="imagePreview" class="image-preview">Henüz görüntü seçilmedi.</div>
+      </div>
+      <label>Komut<textarea id="agentCommand" placeholder="Örn: Bu ekranı oku, yapılacakları çıkar, son hafızayı sil, bu fotoğrafı analiz et..."></textarea></label>
+      <div class="button-row">
+        <button id="runAgentBtn">Jarvis Agent çalıştır</button>
+        <button id="voiceBtn" class="secondary">Sesle komut al</button>
+      </div>
+      <div id="agentResult" class="agent-result muted">Hazır.</div>
+      <p class="warning">iOS Safari web uygulamaları tüm ekranı sürekli okuyamaz ve Fotoğraflar uygulamasından dosya silemez. Bunun için ileride native iOS app + Apple izinleri gerekir. Bu sürüm kullanıcı seçtiği görüntüyü okuyabilir ve uygulama içindeki güvenli işlemleri yapabilir.</p>
+    </section>
+
     <section id="github" class="view">
       <h2>GitHub Sync</h2>
       <p class="muted">Verilerini private GitHub Gist'e yedekle veya geri yükle. Token sadece bu cihazda saklanır.</p>
@@ -64,7 +81,9 @@
     <section id="settings" class="view">
       <h2>Settings</h2>
       <label>Asistan adı<input id="assistantName" placeholder="Jarvis" /></label>
-      <label>AI Backend URL<input id="backendUrl" placeholder="https://.../api/chat" /></label>
+      <label>AI Backend URL<input id="backendUrl" placeholder="https://.../api/jarvis" /></label>
+      <label>Model<input id="modelName" placeholder="gpt-5.5" /></label>
+      <label>Agent güven seviyesi<select id="agentSafety"><option value="confirm">Önemli işlemlerde onay iste</option><option value="read-only">Sadece oku ve öner</option><option value="trusted">Uygulama içi güvenli işlemleri otomatik yap</option></select></label>
       <p class="warning">OpenAI API key gibi gizli anahtarları statik web uygulamasına koyma. Güvenli kullanım için backend URL kullan.</p>
       <button id="saveSettings">Ayarları kaydet</button>
     </section>
